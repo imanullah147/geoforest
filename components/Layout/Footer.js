@@ -1,5 +1,5 @@
 import React from "react";
-import LogoVPN from "../../public/assets/Logo.svg";
+import Image from "next/image";
 import Facebook from "../../public/assets/Icon/facebook.svg";
 import Twitter from "../../public/assets/Icon/twitter.svg";
 import Instagram from "../../public/assets/Icon/instagram.svg";
@@ -10,11 +10,17 @@ const Footer = () => {
       <div className="max-w-screen-xl w-full mx-auto px-6 sm:px-8 lg:px-16 grid grid-rows-6 sm:grid-rows-1 grid-flow-row sm:grid-flow-col grid-cols-3 sm:grid-cols-12 gap-4">
         {/* === BRAND & DESCRIPTION === */}
         <div className="row-span-2 sm:col-span-4 col-start-1 col-end-4 sm:col-end-5 flex flex-col items-start ">
-          <LogoVPN className="h-8 w-auto mb-6" />
+          <Image
+            src="/assets/Logo.png"
+            alt="GeoForest Logo"
+            width={100}
+            height={40}
+            priority
+          />
           <p className="mb-4">
-            <strong className="font-medium">GeoForest</strong> adalah
-            penyedia layanan <strong>pemetaan dan analisis geospasial</strong>{" "}
-            yang membantu instansi, perusahaan, dan individu dalam memahami dan
+            <strong className="font-medium">GeoForest</strong> adalah penyedia
+            layanan <strong>pemetaan dan analisis geospasial</strong> yang
+            membantu instansi, perusahaan, dan individu dalam memahami dan
             mengelola wilayah secara akurat dan efisien.
           </p>
 

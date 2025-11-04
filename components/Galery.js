@@ -45,7 +45,7 @@ const Galery = () => {
           `${process.env.NEXT_PUBLIC_API_URL}/api/galery?cari=&page=0&size=1000&sortField=id&sortOrder=ASC`
         );
         setGalery(res.data?.data || []);
-        console.log(res.data?.data, 'gambar url');
+        console.log(res.data?.data, "gambar url");
       } catch (error) {
         console.error("Gagal memuat galeri:", error);
       } finally {
@@ -57,17 +57,16 @@ const Galery = () => {
 
   return (
     <div
-      className="max-w-screen-xl mt-8 mb-6 sm:mt-14 sm:mb-14 px-6 sm:px-8 lg:px-16 mx-auto"
+      className="bg-gradient-to-b from-white-300 to-white-500 w-full py-20"
       id="galery"
     >
-      <div className="w-full text-center mb-10">
+      <div className="max-w-screen-xl px-6 sm:px-8 lg:px-16 mx-auto flex flex-col w-full text-center justify-center">
         <h3 className="text-2xl sm:text-3xl lg:text-4xl font-medium text-green-700">
           Galeri GeoForest
         </h3>
-        <p className="text-gray-600 mt-2 max-w-xl mx-auto">
+        <p className="text-gray-600 mt-2 max-w-xl mx-auto mb-10">
           Koleksi dokumentasi kegiatan pemetaan, survei udara, dan analisis
-          lingkungan oleh tim{" "}
-          <span className="font-semibold">GeoForest</span>.
+          lingkungan oleh tim <span className="font-semibold">GeoForest</span>.
         </p>
       </div>
 
@@ -85,7 +84,7 @@ const Galery = () => {
           >
             {galery.map((item, index) => (
               <div className="px-3 flex items-stretch" key={index}>
-                <div className="border-2 border-gray-200 hover:border-green-600 transition-all rounded-lg overflow-hidden bg-white shadow-md hover:shadow-lg w-full">
+                <div className="hover:border-green-600 transition-all rounded-lg overflow-hidden bg-white shadow-md hover:shadow-lg w-full">
                   <div className="relative w-full h-64">
                     <Image
                       src={item.url}
