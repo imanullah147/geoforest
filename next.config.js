@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ['res.cloudinary.com'], // ✅ izinkan ambil gambar dari Cloudinary
+    domains: ["res.cloudinary.com", "example.com"], // ✅ izinkan ambil gambar dari Cloudinary
   },
 };
 

@@ -115,11 +115,6 @@ const Service = () => {
                       </p>
                     )}
                   </div>
-
-                  {/* === BUTTON CTA === */}
-                  <div className="mt-6 flex justify-center">
-                    <ButtonOutline>Pelajari</ButtonOutline>
-                  </div>
                 </motion.div>
               </ScrollAnimationWrapper>
             ))

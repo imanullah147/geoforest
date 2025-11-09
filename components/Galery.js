@@ -2,8 +2,7 @@ import React, { useState, useEffect } from "react";
 import Slider from "react-slick";
 import Image from "next/image";
 import axios from "axios";
-import ArrowBack from "../public/assets/Icon/eva_arrow-back-fill.svg";
-import ArrowNext from "../public/assets/Icon/eva_arrow-next-fill.svg";
+import { ArrowLeftCircle, ArrowRightCircle } from "lucide-react"; // ⬅️ pakai lucide
 
 const Galery = () => {
   const [galery, setGalery] = useState([]);
@@ -15,9 +14,9 @@ const Galery = () => {
     dots: true,
     customPaging: function (i) {
       return (
-        <a>
+        <button>
           <span className="mx-2 rounded-full h-3 w-3 block cursor-pointer bg-gray-300 hover:bg-green-600 transition-all"></span>
-        </a>
+        </button>
       );
     },
     dotsClass: "slick-dots w-max absolute mt-6",
@@ -45,7 +44,6 @@ const Galery = () => {
           `${process.env.NEXT_PUBLIC_API_URL}/api/galery?cari=&page=0&size=1000&sortField=id&sortOrder=ASC`
         );
         setGalery(res.data?.data || []);
-        console.log(res.data?.data, "gambar url");
       } catch (error) {
         console.error("Gagal memuat galeri:", error);
       } finally {
@@ -66,7 +64,8 @@ const Galery = () => {
         </h3>
         <p className="text-gray-600 mt-2 max-w-xl mx-auto mb-10">
           Koleksi dokumentasi kegiatan pemetaan, survei udara, dan analisis
-          lingkungan oleh tim <span className="font-semibold">GeoForest</span>.
+          lingkungan oleh tim{" "}
+          <span className="font-semibold">GeoForest</span>.
         </p>
       </div>
 
@@ -89,9 +88,8 @@ const Galery = () => {
                     <Image
                       src={item.url}
                       alt={`Galeri GeoForest ${index + 1}`}
-                      layout="fill"
-                      objectFit="cover"
-                      className="rounded-lg"
+                      fill
+                      className="object-cover rounded-lg"
                     />
                   </div>
                 </div>
@@ -101,19 +99,19 @@ const Galery = () => {
 
           {/* === PANAH NEXT & PREV === */}
           <div className="flex w-full items-center justify-end">
-            <div className="flex flex-none justify-between w-auto mt-10">
-              <div
-                className="mx-4 flex items-center justify-center h-14 w-14 rounded-full bg-white border-green-600 border hover:bg-green-600 hover:text-white transition-all text-green-600 cursor-pointer"
+            <div className="flex justify-between w-auto mt-10">
+              <button
                 onClick={() => sliderRef?.slickPrev()}
+                className="mx-4 flex items-center justify-center h-14 w-14 bg-white hover:bg-green-600 hover:text-white transition-all text-green-600 shadow-sm"
               >
-                <ArrowBack className="h-6 w-6" />
-              </div>
-              <div
-                className="flex items-center justify-center h-14 w-14 rounded-full bg-white border-green-600 border hover:bg-green-600 hover:text-white transition-all text-green-600 cursor-pointer"
+                <ArrowLeftCircle className="w-6 h-6" />
+              </button>
+              <button
                 onClick={() => sliderRef?.slickNext()}
+                className="flex items-center justify-center h-14 w-14 hover:bg-green-600 hover:text-white transition-all text-green-600 shadow-sm"
               >
-                <ArrowNext className="h-6 w-6" />
-              </div>
+                <ArrowRightCircle className="w-6 h-6" />
+              </button>
             </div>
           </div>
         </>
